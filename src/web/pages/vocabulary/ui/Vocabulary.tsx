@@ -179,7 +179,7 @@ export function Vocabulary() {
         <>
           {!!words?.length && (
             <label>
-              表示する語彙　
+              表示する語彙
               <select
                 value={filter}
                 onChange={(e) => setFilter(e.currentTarget.value)}

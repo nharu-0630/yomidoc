@@ -1,4 +1,4 @@
-import { motion, MotionConfig } from "motion/react";
+import { MotionConfig } from "motion/react";
 import {
   BookOpen,
   ChartNoAxesCombined,
@@ -45,7 +45,7 @@ const theme = createTheme({
   primaryColor: "apricot",
   primaryShade: 8,
   defaultRadius: "lg",
-  fontFamily: "system-ui, sans-serif",
+  fontFamily: "var(--ui-font), sans-serif",
   components: { Button: Button.extend({ defaultProps: { size: "sm" } }) },
 });
 const brand = (
@@ -109,7 +109,7 @@ function App() {
     );
   return (
     <>
-      <header>
+      <header className="site-header">
         {brand}
         {user.levelBand && (
           <nav aria-label="メイン">
@@ -134,17 +134,6 @@ function App() {
                   href={"#" + key}
                   aria-current={current ? "page" : undefined}
                 >
-                  {current && (
-                    <motion.span
-                      className="nav-pill"
-                      layoutId="active-page"
-                      transition={{
-                        type: "spring",
-                        stiffness: 400,
-                        damping: 32,
-                      }}
-                    />
-                  )}
                   <Icon size={17} aria-hidden />
                   {label}
                 </a>
@@ -159,7 +148,7 @@ function App() {
             aria-label="アカウント"
             aria-current={view === "account" ? "page" : undefined}
           >
-            <CircleUserRound size={22} />
+            <CircleUserRound size={20} />
           </a>
           <button
             className="logout"
@@ -173,7 +162,7 @@ function App() {
                     .catch(notify)
             }
           >
-            <LogOut size={19} />
+            <LogOut size={20} />
           </button>
         </div>
       </header>

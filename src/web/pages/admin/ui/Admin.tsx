@@ -105,7 +105,6 @@ function Members({ user }: { user: User }) {
         }}
       >
         <TextInput
-          size="md"
           label="Google アカウントのメールアドレス"
           type="email"
           name="email"
@@ -114,7 +113,7 @@ function Members({ user }: { user: User }) {
           withAsterisk={false}
           disabled={busy}
         />
-        <Button size="md" type="submit" disabled={busy}>
+        <Button type="submit" disabled={busy}>
           追加
         </Button>
       </form>
@@ -128,7 +127,7 @@ function Members({ user }: { user: User }) {
         </p>
       )}
       {items === null && (
-        <Button size="md" variant="default" onClick={reload}>
+        <Button variant="default" onClick={reload}>
           再読み込み
         </Button>
       )}
@@ -202,7 +201,6 @@ function Member({
       ) : (
         <>
           <NativeSelect
-            size="md"
             label="権限"
             name="role"
             defaultValue={entry.role}
@@ -212,7 +210,6 @@ function Member({
           {limits.map(([name, label]) => (
             <TextInput
               key={name}
-              size="md"
               label={label}
               name={name}
               type="number"
@@ -224,18 +221,12 @@ function Member({
               disabled={busy}
             />
           ))}
-          <Button
-            size="md"
-            type="submit"
-            variant="default"
-            disabled={busy || !changed}
-          >
+          <Button type="submit" variant="default" disabled={busy || !changed}>
             保存
           </Button>
         </>
       )}
       <Button
-        size="md"
         type="button"
         variant="subtle"
         color="#823424"

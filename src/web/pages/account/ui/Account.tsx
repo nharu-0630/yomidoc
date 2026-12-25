@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button, Group, Stack, TextInput } from "@mantine/core";
 import { rpc, type User } from "../../../shared/api";
 import { notify } from "../../../shared/ui";
+import "./account.css";
 
 async function download() {
   const data = await rpc.exportLearning();
@@ -38,8 +39,8 @@ export function Account({ user }: { user: User }) {
     }
   }
   return (
-    <Stack maw={680} mx="auto" gap="xl">
-      <div style={{ overflowWrap: "anywhere" }}>
+    <Stack className="account" maw={680} mx="auto" gap="var(--space-4)">
+      <div>
         <h1>アカウント</h1>
         {user.email}
       </div>
@@ -87,7 +88,7 @@ export function Account({ user }: { user: User }) {
               value={email}
               onChange={(e) => setEmail(e.currentTarget.value)}
             />
-            <Group>
+            <Group gap="var(--space-2)">
               <Button
                 variant="default"
                 disabled={!!busy}

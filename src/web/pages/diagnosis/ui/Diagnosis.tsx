@@ -2,6 +2,7 @@ import { Button, Progress, Stack } from "@mantine/core";
 import { useState } from "react";
 import { rpc, type User } from "../../../shared/api";
 import { notify } from "../../../shared/ui";
+import "./diagnosis.css";
 type Result = Awaited<ReturnType<typeof rpc.diagnose>>;
 const levels = {
   beginner: ["初級", "文ごとに対訳・語注・詳細な要約・日本語の解説"],
@@ -44,8 +45,8 @@ export function Diagnosis({
     });
   }
   return (
-    <section style={{ maxWidth: 570, margin: "0 auto" }}>
-      <Stack gap="lg">
+    <section className="diagnosis">
+      <Stack gap="var(--space-3)">
         <h1>読書レベルの設定</h1>
         {manual ? (
           <>
@@ -54,7 +55,7 @@ export function Diagnosis({
               <button
                 key={level}
                 disabled={busy}
-                style={{ padding: 16, textAlign: "left" }}
+                className="level-option"
                 onClick={() => submit({ levelBand: level })}
               >
                 <strong>{levels[level][0]}</strong>

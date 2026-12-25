@@ -24,7 +24,7 @@ function FixedPath({ plans }: { plans: Plan[] }) {
   return (
     <section className="learning-block">
       <h2>固定パス</h2>
-      <Group gap="xs">
+      <Group className="path-options" gap="var(--space-2)">
         {plans.map((p) => (
           <Button
             key={p.id}
@@ -136,7 +136,7 @@ function Adjustments({ initial }: { initial: Proposal[] }) {
           ) : (
             <Button
               variant="subtle"
-              size="compact-sm"
+              className="proposal-reason"
               loading={busy === p.id}
               disabled={!!busy}
               onClick={() => act(p, "explain")}
@@ -150,7 +150,11 @@ function Adjustments({ initial }: { initial: Proposal[] }) {
               <a href={read(p.documentId, p.passageId)}>{p.title}へ</a>
             </p>
           ) : (
-            <Group mt="sm">
+            <Group
+              className="proposal-actions"
+              mt="var(--space-2)"
+              gap="var(--space-2)"
+            >
               <Button disabled={!!busy} onClick={() => act(p, "accept")}>
                 受け入れる
               </Button>
@@ -175,7 +179,7 @@ function Today({ session }: { session: Session }) {
     <section className="learning-block">
       <h2>今日のセッション</h2>
       {target ? (
-        <Stack gap="sm">
+        <Stack gap="var(--space-2)">
           <a href={read(target.documentId)}>
             {target.read ? "読了済み" : "読書"}　{target.title}
           </a>
@@ -244,7 +248,7 @@ export function Learning({ children }: PropsWithChildren) {
       {data ? (
         <div className="learning-grid">
           <FixedPath plans={data.plans} />
-          <Stack gap="lg">
+          <Stack gap="var(--space-3)">
             <Today session={data.session} />
             <Adjustments initial={data.proposals} />
             <section className="learning-block">

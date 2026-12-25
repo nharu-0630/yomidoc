@@ -228,7 +228,6 @@ export function Ask({
             <ActionIcon
               variant="transparent"
               radius="xl"
-              size={38}
               aria-label="チャットを閉じる"
               onClick={close}
             >
@@ -280,7 +279,6 @@ export function Ask({
                   {["要点を教えて", "専門用語を説明して"].map((text) => (
                     <Button
                       key={text}
-                      size="compact-sm"
                       radius="xl"
                       variant="default"
                       onClick={() => {
@@ -356,7 +354,6 @@ export function Ask({
               <Button
                 type="button"
                 variant="subtle"
-                size="compact-sm"
                 leftSection={<ScanText size={15} />}
                 disabled={busy}
                 onClick={() => submit(true)}
@@ -366,7 +363,6 @@ export function Ask({
               <Button
                 type="submit"
                 radius="xl"
-                size="xs"
                 disabled={busy || !question.trim()}
               >
                 質問する（3）

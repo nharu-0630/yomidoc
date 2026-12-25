@@ -401,7 +401,10 @@ export function Reader({
                 ? "理解度チェック"
                 : "ハイライト・メモ"
           }
-          closeButtonProps={{ "aria-label": "閉じる" }}
+          closeButtonProps={{
+            "aria-label": "閉じる",
+            size: "var(--control-height)",
+          }}
           size="lg"
           keepMounted
         >
@@ -431,7 +434,9 @@ export function Reader({
                   );
                 }}
               />
-              <Button onClick={() => save().catch(notify)}>保存する</Button>
+              <Button mt="sm" onClick={() => save().catch(notify)}>
+                保存する
+              </Button>
             </>
           )}
           <div

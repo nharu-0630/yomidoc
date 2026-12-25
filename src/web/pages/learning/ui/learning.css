@@ -1,9 +1,9 @@
 .learning-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(310px, 1fr);
-  gap: 24px;
+  gap: var(--space-3);
   align-items: start;
-  margin-top: 24px;
+  margin-top: var(--space-3);
 }
 .learning-block {
   border: 1px solid var(--line);
@@ -32,7 +32,7 @@
   display: grid;
   grid-template-columns: 36px auto;
   align-items: baseline;
-  gap: 4px 10px;
+  gap: 4px var(--space-2);
 }
 .path-position {
   font-size: 0.875rem;
@@ -47,7 +47,7 @@
   border-top: 1px solid var(--line);
 }
 .learning-suggestion p {
-  margin: 6px 0;
+  margin: var(--space-1) 0;
 }
 .ai-reason {
   margin: 12px 0;
@@ -57,10 +57,10 @@
 .learning-week {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 3px;
+  gap: 4px;
 }
 .learning-week div {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   text-align: center;
   background: #fff2e4;
   border-radius: 4px;
@@ -76,5 +76,39 @@
     flex-direction: column;
     align-items: stretch;
     gap: 16px;
+  }
+}
+
+.learning-block > p {
+  margin: var(--space-2) 0;
+}
+.learning-block > :last-child {
+  margin-bottom: 0;
+}
+.learning-suggestion:last-child,
+.path-list li:last-child {
+  padding-bottom: 0;
+}
+.learning-block .proposal-reason {
+  padding-inline: var(--space-1);
+  max-width: 100%;
+  height: auto;
+  min-height: var(--control-height);
+}
+.proposal-reason .mantine-Button-label {
+  white-space: normal;
+  line-height: 1.5;
+}
+.path-options > button,
+.proposal-actions > button {
+  flex: 1 0 auto;
+}
+@media (max-width: 420px) {
+  .learning-block .path-options {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .learning-week div {
+    font-size: 0.8125rem;
   }
 }

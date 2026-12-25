@@ -38,4 +38,9 @@ jobs:
       - name: Start the private GitOps workflow
         env:
           GH_TOKEN: ${{ secrets.YOMIDOC_GITOPS_DISPATCH_TOKEN }}
-        run: gh workflow run cloudflare-yomidoc.yml --repo nharu-0630/gitops --ref main -f rollback=false
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::warning::Automatic deployment unavailable. Dispatch privately."
+            exit 0
+          fi
+          gh workflow run cloudflare-yomidoc.yml --repo nharu-0630/gitops --ref main -f rollback=false

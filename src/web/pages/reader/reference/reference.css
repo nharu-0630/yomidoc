@@ -1,12 +1,8 @@
-.reference-actions,
 .reference-sources {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 16px;
-}
-.reference-actions button {
-  flex: 1;
 }
 .glossary-entry {
   margin-top: 20px;
@@ -21,7 +17,7 @@
   margin: 8px 0 16px;
 }
 .glossary-entry button {
-  margin-right: 12px;
+  margin: var(--space-2) var(--space-2) 0 0;
 }
 .reference-graph {
   overflow: auto;
@@ -46,16 +42,6 @@
   margin-left: auto;
 }
 
-.reference-header h2 {
-  margin: 0;
-}
-.reference-header button {
-  padding: 0;
-  width: 40px;
-  height: 40px;
-  background: transparent;
-  border: 0;
-}
 .reference-scale {
   display: flex;
   align-items: center;
@@ -68,9 +54,6 @@
 .reference-select {
   width: 100%;
   margin-top: 12px;
-}
-.reference-header + div {
-  padding-top: 12px;
 }
 .glossary-entry a {
   white-space: nowrap;

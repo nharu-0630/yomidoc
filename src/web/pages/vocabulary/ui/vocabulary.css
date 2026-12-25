@@ -10,11 +10,11 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--space-2);
   justify-content: space-between;
 }
 .review-count {
-  margin: 0 0 1.25rem;
+  margin: 0 0 var(--space-3);
 }
 .word-meta {
   color: var(--muted);
@@ -22,7 +22,7 @@
 }
 .word-row {
   display: grid;
-  gap: 0.7rem;
+  gap: var(--space-2);
   padding: 1.25rem 0;
   border-top: 1px solid var(--line);
 }
@@ -61,11 +61,36 @@
 }
 .grades {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-2);
   grid-template-columns: repeat(4, 1fr);
 }
 @media (max-width: 460px) {
   .grades {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.vocabulary h1 {
+  font-size: clamp(1.65rem, 2.4vw, 2rem);
+  margin-bottom: var(--space-3);
+}
+.vocabulary > label {
+  max-width: 22rem;
+}
+.vocabulary .results {
+  margin-top: var(--space-3);
+}
+.vocabulary .word-state {
+  font-size: 0.875rem;
+}
+.recall .mantine-Input-input {
+  height: var(--control-height);
+}
+@media (max-width: 460px) {
+  .vocabulary > label {
+    max-width: none;
+  }
+  .recall form > button {
+    flex: 1 0 100%;
   }
 }

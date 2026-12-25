@@ -11,19 +11,16 @@
 .word-rate {
   display: flex;
   align-items: baseline;
-  gap: 6px 14px;
+  gap: var(--space-1) var(--space-2);
   flex-wrap: wrap;
   font-size: 0.875rem;
 }
-.word-tools {
-  margin-top: 1rem;
-}
-.word-tools details {
-  margin-top: 0.6rem;
+.word-tools .mantine-Input-input {
+  height: var(--control-height);
 }
 .word-tools form {
   display: grid;
-  gap: 12px;
+  gap: var(--space-2);
 }
 .word-tools p {
   margin: 0;

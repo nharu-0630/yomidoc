@@ -158,7 +158,6 @@ function Translation(props: Props) {
           <Button
             color="orange.9"
             radius="xl"
-            size="xs"
             onClick={() => {
               if (browser.Translator && controller.current)
                 void translate(

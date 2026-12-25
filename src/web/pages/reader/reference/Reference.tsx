@@ -36,9 +36,12 @@ export function Reference({ docId, passageId, onJump = jump }: Props) {
         opened={!!panel}
         onClose={close}
         title={panel}
-        classNames={{ header: "reference-header" }}
+        centered
         size={panel === "図解" ? "min(92vw, 1120px)" : "lg"}
-        closeButtonProps={{ "aria-label": "閉じる" }}
+        closeButtonProps={{
+          "aria-label": "閉じる",
+          size: "var(--control-height)",
+        }}
         returnFocus={panel !== "図解"}
       >
         {panel === "共有用語集" && <Glossary />}
