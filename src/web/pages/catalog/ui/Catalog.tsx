@@ -1,5 +1,7 @@
 import {
   Cloud,
+  Globe,
+  Vault,
   Boxes,
   MessagesSquare,
   Database,
@@ -12,6 +14,8 @@ import {
 } from "lucide-react";
 const symbols: Record<string, typeof Cloud> = {
   overview: Cloud,
+  dns: Globe,
+  secrets: Vault,
   containers: Boxes,
   messaging: MessagesSquare,
   iam: KeyRound,
