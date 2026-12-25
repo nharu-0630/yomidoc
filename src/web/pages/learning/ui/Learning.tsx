@@ -24,9 +24,12 @@ type Plan = Awaited<ReturnType<typeof rpc.learningPaths>>[number];
 type Proposal = Awaited<ReturnType<typeof rpc.proposals>>[number];
 type Session = Awaited<ReturnType<typeof rpc.today>>;
 
-function FixedPath({ plans }: { plans: Plan[] }) {
+function FixedPath({ plans, target }: { plans: Plan[]; target?: string }) {
   const [selected, setSelected] = useState("");
-  const plan = plans.find((p) => p.id === selected) ?? plans[0];
+  const plan =
+    plans.find((p) => p.id === selected) ??
+    plans.find((p) => p.items.some((i) => i.documentId === target)) ??
+    plans[0];
   if (!plan) return <p>現在、学習パスはありません。</p>;
   return (
     <section className="learning-block">
@@ -137,7 +140,8 @@ function Adjustments({ initial }: { initial: Proposal[] }) {
               )}
               　
               <a href={p.sourceUrl} target="_blank" rel="noreferrer">
-                公式ページ ↗
+                {p.documentId.startsWith("intro-") ? "参考資料" : "公式ページ"}{" "}
+                ↗
               </a>
             </div>
           ) : (
@@ -280,7 +284,10 @@ export function Learning({ children }: PropsWithChildren) {
         <div className="learning-grid">
           <Today session={data.session} />
           <Stack gap="var(--space-3)">
-            <FixedPath plans={data.plans} />
+            <FixedPath
+              plans={data.plans}
+              target={data.session.target?.documentId}
+            />
             <Adjustments initial={data.proposals} />
           </Stack>
           <Stack gap="var(--space-3)">

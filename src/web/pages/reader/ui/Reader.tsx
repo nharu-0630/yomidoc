@@ -277,15 +277,27 @@ export function Reader({
   return (
     <WordProvider docId={id}>
       <div className="source">
-        <h1>
-          <a href={doc.sourceUrl} rel="noreferrer" target="_blank">
-            {doc.title} <ExternalLink size={15} />
-          </a>
-        </h1>
-        <span>{doc.excerpt}</span>
-        <time dateTime={doc.fetchedAt}>
-          {new Date(doc.fetchedAt).toLocaleDateString("ja-JP")} 取得
-        </time>
+        {id.startsWith("intro-") ? (
+          <>
+            <h1>{doc.title}</h1>
+            <span>{doc.excerpt}</span>
+            <a href={doc.sourceUrl} rel="noreferrer" target="_blank">
+              参考資料 <ExternalLink size={14} />
+            </a>
+          </>
+        ) : (
+          <>
+            <h1>
+              <a href={doc.sourceUrl} rel="noreferrer" target="_blank">
+                {doc.title} <ExternalLink size={15} />
+              </a>
+            </h1>
+            <span>{doc.excerpt}</span>
+            <time dateTime={doc.fetchedAt}>
+              {new Date(doc.fetchedAt).toLocaleDateString("ja-JP")} 取得
+            </time>
+          </>
+        )}
         <b>{Math.round(ratio * 100)}%</b>
         <motion.div
           className="reading-meter"

@@ -1,5 +1,8 @@
 import {
   Cloud,
+  ArrowRight,
+  Images,
+  LockKeyhole,
   Globe,
   Vault,
   Boxes,
@@ -14,6 +17,9 @@ import {
 } from "lucide-react";
 const symbols: Record<string, typeof Cloud> = {
   overview: Cloud,
+  web: Globe,
+  data: Images,
+  access: LockKeyhole,
   dns: Globe,
   secrets: Vault,
   containers: Boxes,
@@ -37,6 +43,9 @@ function ServiceIcon({ id }: { id: string }) {
 import { useEffect, useState } from "react";
 import { Results, SearchField, notify } from "../../../shared/ui";
 import { rpc, type Doc } from "../../../shared/api";
+import { Button } from "@mantine/core";
+const providerName = (p: string) =>
+  p === "other" ? "Yomidoc" : p === "gcp" ? "Google Cloud" : p.toUpperCase();
 export function Catalog() {
   const [catalog, set] = useState<Doc[] | null>(),
     [q, query] = useState(""),
@@ -86,6 +95,8 @@ export function Catalog() {
     };
   }, [full, q, provider, service, category]);
   const docs = catalog ?? [];
+  const intro = docs.filter((d) => d.id.startsWith("intro-"));
+  const next = intro.find((d) => d.status !== "completed");
   const results =
     catalog &&
     catalog.filter(
@@ -101,6 +112,26 @@ export function Catalog() {
   return (
     <>
       <h1>教材を探す</h1>
+      {next && !q && !category && !provider && !service && (
+        <section className="intro-start">
+          <div>
+            <h2>はじめての技術英語</h2>
+            <p>
+              {intro[0].title} 短い英文と対訳で学ぶ全
+              {intro.length}回です。
+            </p>
+          </div>
+          <Button
+            component="a"
+            href={"#read/" + next.id}
+            rightSection={<ArrowRight size={17} />}
+          >
+            {next === intro[0] && !next.progressRatio
+              ? "入門から始める"
+              : "第" + (intro.indexOf(next) + 1) + "回を読む"}
+          </Button>
+        </section>
+      )}
       <div className="search-surface">
         <div className="tools">
           <SearchField
@@ -121,7 +152,7 @@ export function Catalog() {
               <option value="">すべて</option>
               {[...new Set(docs.map((d) => d.provider))].map((p) => (
                 <option value={p} key={p}>
-                  {p === "gcp" ? "Google Cloud" : p.toUpperCase()}
+                  {providerName(p)}
                 </option>
               ))}
             </select>
@@ -197,16 +228,17 @@ export function Catalog() {
             <a className="card" key={d.id} href={"#read/" + d.id}>
               <span className="meta">
                 <ServiceIcon id={d.id} />
+                <span>{providerName(d.provider)}</span>
                 <span>
-                  {d.provider === "gcp"
-                    ? "Google Cloud"
-                    : d.provider.toUpperCase()}
+                  {d.category}
+                  {d.id.startsWith("intro-") && " " + (intro.indexOf(d) + 1)}
                 </span>
-                <span>{d.category}</span>
               </span>
               <h2>{d.title}</h2>
               <div className="resume">
-                {d.progressRatio ? (
+                {d.status === "completed" ? (
+                  "読了"
+                ) : d.progressRatio ? (
                   <>
                     続きから読む{" "}
                     <progress

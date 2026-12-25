@@ -560,6 +560,32 @@ main > h1 {
   font-weight: 700;
   font-size: clamp(1.65rem, 3vw, 2.2rem);
 }
+.intro-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  background: linear-gradient(115deg, #fff0df, #fff9f2);
+  border: 1px solid #f2d7bc;
+  border-radius: 24px;
+}
+.intro-start h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+.intro-start p {
+  color: #654d3d;
+  margin: 4px 0 0;
+  font-size: 0.94rem;
+}
+@media (max-width: 620px) {
+  .intro-start .mantine-Button-root {
+    width: 100%;
+  }
+}
 .search-surface,
 .card,
 .learning-block,

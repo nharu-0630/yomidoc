@@ -40,7 +40,7 @@ async function loadPaths(
      JOIN document_concepts other ON other.concept_id=c.counterpart_concept_id
      JOIN published valid ON valid.id=other.document_id WHERE dc.document_id=d.id LIMIT 1
    )
-   WHERE (?2 IS NULL OR l.id=?2) ORDER BY l.id,i.ordinal`,
+   WHERE (?2 IS NULL OR l.id=?2) ORDER BY l.id='intro' DESC,l.id,i.ordinal`,
     )
     .bind(user, id)
     .all<Row>();

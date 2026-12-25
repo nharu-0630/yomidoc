@@ -140,7 +140,7 @@ export function Comprehension({
       {quiz && (
         <Stack gap="sm">
           <a href={quiz.sourceUrl} target="_blank" rel="noreferrer">
-            {quiz.title} ↗
+            {docId.startsWith("intro-") ? "参考資料" : quiz.title} ↗
           </a>
           {question ? (
             <>
