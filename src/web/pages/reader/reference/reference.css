@@ -1,0 +1,77 @@
+.reference-actions,
+.reference-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.reference-actions button {
+  flex: 1;
+}
+.glossary-entry {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.glossary-entry h3 {
+  font-size: 1.12rem;
+  margin: 0;
+}
+.glossary-entry p {
+  margin: 8px 0 16px;
+}
+.glossary-entry button {
+  margin-right: 12px;
+}
+.reference-graph {
+  overflow: auto;
+  max-height: 60dvh;
+  --mermaid-mainBkg: var(--paper);
+  --mermaid-nodeBorder: var(--line);
+  --mermaid-nodeTextColor: #322316;
+  --mermaid-lineColor: var(--muted);
+}
+.reference-graph svg {
+  display: block;
+  margin: auto;
+}
+.reference-graph .node {
+  cursor: pointer;
+}
+.reference-graph .node:is(:hover, :focus-visible, .reading-here) rect {
+  fill: #fff0de;
+  stroke: var(--accent);
+}
+.reference-sources button:last-child {
+  margin-left: auto;
+}
+
+.reference-header h2 {
+  margin: 0;
+}
+.reference-header button {
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 0;
+}
+.reference-scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.reference-graph[data-fit="true"] svg {
+  width: 100%;
+}
+.reference-select {
+  width: 100%;
+  margin-top: 12px;
+}
+.reference-header + div {
+  padding-top: 12px;
+}
+.glossary-entry a {
+  white-space: nowrap;
+}

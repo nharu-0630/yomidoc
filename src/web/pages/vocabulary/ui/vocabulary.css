@@ -1,0 +1,71 @@
+.vocabulary {
+  max-width: 48rem;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+.review-count,
+.word-meta,
+.word-state,
+.recall form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+.review-count {
+  margin: 0 0 1.25rem;
+}
+.word-meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.word-row {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+.word-row h2,
+.recall h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.word-row h2 {
+  font:
+    600 1.5rem/1.4 Georgia,
+    serif;
+}
+.vocabulary .results a {
+  display: inline;
+}
+.vocabulary .results a::before,
+.vocabulary .results a::after {
+  content: none;
+}
+.vocabulary .results p[lang="en"],
+.recall p[lang="en"] {
+  font:
+    1.2rem/1.65 Georgia,
+    serif;
+}
+.recall {
+  border-block: 1px solid var(--line);
+  padding-block: 1.5rem;
+}
+.recall form {
+  align-items: end;
+}
+.recall form > div {
+  flex: 1 0 min(16rem, 100%);
+}
+.grades {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 460px) {
+  .grades {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

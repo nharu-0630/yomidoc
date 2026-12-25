@@ -1,0 +1,5 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": { "correctness": "error" },
+  "ignorePatterns": ["**/*.json", "**/*.jsonc", "**/*.generated.*", "src/worker/db/migrations/**"]
+}

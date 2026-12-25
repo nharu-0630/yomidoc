@@ -1,0 +1,35 @@
+.term-known {
+  color: #005b49;
+  text-decoration: underline solid #188468;
+  text-underline-offset: 0.18em;
+}
+.term-learning {
+  color: #803b0c;
+  text-decoration: underline dotted #a34f1a;
+  text-underline-offset: 0.18em;
+}
+.word-rate {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+}
+.word-tools {
+  margin-top: 1rem;
+}
+.word-tools details {
+  margin-top: 0.6rem;
+}
+.word-tools form {
+  display: grid;
+  gap: 12px;
+}
+.word-tools p {
+  margin: 0;
+}
+.word-tools p[lang="en"] {
+  font:
+    1rem/1.6 Georgia,
+    serif;
+}

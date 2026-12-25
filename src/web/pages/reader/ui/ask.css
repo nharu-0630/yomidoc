@@ -1,0 +1,317 @@
+.yomi-chat-trigger.mantine-Button-root,
+.yomi-chat {
+  position: fixed;
+  z-index: 90;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom) + var(--chat-lift, 0px));
+}
+.yomi-chat-trigger.mantine-Button-root {
+  height: 52px;
+  padding-inline: 20px;
+  color: white;
+  background: linear-gradient(160deg, #f47b38 0%, #d94c0c 57%, #c04008);
+  border: 1px solid #fff9;
+  box-shadow:
+    inset 0 1px 1px #ffffff99,
+    0 6px 20px #8d380735,
+    0 0 0 4px #fff8;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.yomi-chat-trigger .mantine-Button-label {
+  gap: 8px;
+  font-size: 15px;
+}
+.yomi-chat-trigger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px #a23b0845;
+}
+.yomi-chat {
+  display: flex;
+  flex-direction: column;
+  width: min(408px, calc(100vw - 32px));
+  height: min(
+    572px,
+    calc(var(--chat-height, 100dvh) - 56px - env(safe-area-inset-bottom))
+  );
+  background: linear-gradient(145deg, #fffefdf5, #fff7f0ee 72%, #ffe2ced9);
+  border-radius: 26px;
+  border: 1px solid #fffc;
+  box-shadow:
+    0 18px 60px #52220929,
+    0 4px 12px #6222020d,
+    inset 0 1px 1px white,
+    0 0 0 1px #b45e1621;
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  padding: 12px 16px;
+  color: #352821;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow: auto;
+  overscroll-behavior: contain;
+  animation: chat-arrive 0.18s ease-out;
+  transform-origin: bottom right;
+}
+@keyframes chat-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+.yomi-chat:focus {
+  outline: none;
+}
+.yomi-chat > * {
+  flex-shrink: 0;
+}
+.yomi-chat-top,
+.yomi-chat-actions,
+.yomi-chat-examples,
+.yomi-chat-usage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.yomi-chat-top strong {
+  margin-right: auto;
+  font-size: 17px;
+  padding-inline-start: 2px;
+}
+.yomi-chat-top .mantine-ActionIcon-root,
+.yomi-chat-top a[href] {
+  color: #64483a;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+}
+.yomi-chat-top a[href]:hover,
+.yomi-chat-top .mantine-ActionIcon-root:hover {
+  background: #ffffffb8;
+}
+.yomi-chat-context {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 8px;
+  padding-block: 10px 14px;
+}
+.yomi-chat-context select.mantine-Input-input {
+  padding-inline: 32px 22px;
+  border-radius: 14px;
+  border: 1px solid #9d653928;
+  background: #ffffffcb;
+  font-size: 13px;
+  color: inherit;
+}
+.yomi-chat-context .mantine-Input-section {
+  color: #996347;
+}
+.yomi-chat-context .mantine-Input-section[data-position="right"] {
+  width: 24px;
+}
+.yomi-chat-log {
+  flex: 1 1 auto;
+  min-height: 94px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 2px;
+  border-top: 1px solid #ac643829;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.yomi-chat-log > strong {
+  display: block;
+  font-size: 17px;
+  margin-top: 18px;
+}
+.yomi-chat-log > p {
+  margin: 7px 0;
+  color: #725747;
+}
+.yomi-chat-examples {
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.yomi-chat-examples .mantine-Button-root {
+  color: #97400d;
+  font-weight: 500;
+  border: 1px solid #c0754936;
+  height: 36px;
+  background: #fffc;
+}
+.yomi-chat-examples .mantine-Button-root:hover {
+  background: #ffe9d7;
+}
+.yomi-chat-turn > small {
+  display: block;
+  text-align: right;
+  color: #83553c;
+  margin-bottom: 4px;
+}
+.yomi-chat .yomi-chat-question {
+  margin: 0 0 12px auto;
+  width: fit-content;
+  max-width: 90%;
+  padding: 9px 14px;
+  color: #52270e;
+  background: #ffe2cb;
+  border-radius: 17px 17px 4px 17px;
+  white-space: pre-wrap;
+}
+.yomi-chat-turn .aid {
+  margin: 0 0 20px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.yomi-chat-turn .aid strong {
+  display: block;
+  color: #a73e0f;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.yomi-chat-turn .aid p {
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+.yomi-chat-turn .citations {
+  margin-top: 12px;
+}
+.yomi-chat-turn .citations a[href] {
+  color: #9c3e0a;
+  background: #fffc;
+  border: 1px solid #db9e733d;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+.yomi-chat .yomi-chat-quote {
+  margin: 8px 0;
+  padding: 5px 10px;
+  border-radius: 0;
+  background: transparent;
+  border-left: 3px solid #d95b15;
+  color: #624637;
+  font:
+    14px/1.4 Georgia,
+    serif;
+  max-height: 5em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.yomi-chat .yomi-chat-error {
+  text-align: left;
+  padding: 8px;
+  font-size: 13px;
+  color: #922908;
+  border: 1px solid #efba9e;
+  background: #ffefe5;
+  margin-bottom: 6px;
+}
+.yomi-chat-form {
+  padding: 10px;
+  border-radius: 18px;
+  background: #fffffff5;
+  box-shadow:
+    inset 0 1px 0 white,
+    0 2px 10px #8b4c1612;
+  border: 1px solid #e5c7b1;
+}
+.yomi-chat-form:focus-within {
+  border-color: #e58345;
+  box-shadow: 0 0 0 3px #fe76191c;
+}
+.yomi-chat-form textarea.mantine-Input-input {
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 4px 3px;
+  resize: none;
+  min-height: 34px;
+  margin: 0 0 8px;
+}
+.yomi-chat-form textarea::placeholder {
+  color: #886b59;
+}
+.yomi-chat-actions {
+  justify-content: space-between;
+}
+.yomi-chat-actions .mantine-Button-root {
+  height: 36px;
+  font-size: 13px;
+  padding-inline: 8px;
+}
+.yomi-chat-actions button[type="button"] {
+  color: #90400d;
+  padding-left: 3px;
+}
+.yomi-chat-actions button[type="button"]:hover {
+  background: #fff3e9;
+}
+.yomi-chat-actions button[type="submit"]:enabled {
+  background: #c64b0c;
+  color: white;
+}
+.yomi-chat-actions button[type="submit"]:enabled:hover {
+  background: #aa3905;
+}
+.yomi-chat-actions .mantine-Button-section {
+  margin-inline: 2px;
+}
+.yomi-chat-usage {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-size: 12px;
+  color: #73503c;
+  padding-top: 9px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 820px) {
+  .yomi-chat-trigger.mantine-Button-root {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: 52px;
+    padding: 0;
+  }
+  .yomi-chat-trigger .mantine-Button-label span {
+    display: none;
+  }
+  .yomi-chat {
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom) + var(--chat-lift, 0px));
+    width: min(408px, calc(100vw - 20px));
+    height: min(
+      562px,
+      calc(var(--chat-height, 100dvh) - 20px - env(safe-area-inset-bottom))
+    );
+    padding: 10px 12px;
+    border-radius: 22px;
+  }
+}
+@media (max-width: 360px) {
+  .yomi-chat-actions .mantine-Button-section,
+  .yomi-chat-context .mantine-Input-section[data-position="left"] {
+    display: none;
+  }
+  .yomi-chat-context select.mantine-Input-input {
+    padding-left: 10px;
+  }
+  .yomi-chat-actions .mantine-Button-root {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yomi-chat-trigger.mantine-Button-root {
+    transition: none;
+  }
+  .yomi-chat {
+    animation: none;
+  }
+}

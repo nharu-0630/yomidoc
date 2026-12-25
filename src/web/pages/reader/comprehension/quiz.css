@@ -1,0 +1,21 @@
+.quiz .mantine-Radio-label {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.quiz .mantine-Radio-root {
+  padding: 8px 0;
+}
+.quiz .mantine-Radio-label[data-disabled] {
+  color: var(--muted);
+}
+.quiz-feedback {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+}
+.quiz-feedback p {
+  margin: 4px 0;
+}
+.quiz-feedback .citations {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}

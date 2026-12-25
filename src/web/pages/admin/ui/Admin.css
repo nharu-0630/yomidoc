@@ -1,0 +1,80 @@
+.admin {
+  overflow-wrap: anywhere;
+}
+.admin nav {
+  margin-bottom: 32px;
+}
+.admin h2 {
+  font-size: 1.25rem;
+  margin: 8px 0 12px;
+}
+.admin form {
+  display: grid;
+  align-items: end;
+  gap: 12px;
+}
+.admin .invite {
+  grid-template-columns: minmax(0, 28rem) auto;
+  justify-content: start;
+}
+.admin .invite + div {
+  padding-top: 4px;
+  min-height: 32px;
+}
+.admin .member {
+  grid-template-columns: 1fr repeat(3, 8rem) repeat(2, 5rem);
+  border-top: 1px solid var(--line);
+  padding-block: 16px;
+}
+.member > :is(span, small) {
+  align-self: center;
+}
+.member small {
+  grid-column: 2 / -2;
+}
+.admin .card p {
+  white-space: pre-line;
+}
+.audit-entry {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 11rem 6rem 1fr 1fr;
+  gap: 8px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+.audit-entry div {
+  grid-column: 3/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 860px) {
+  .admin .member {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .member > span {
+    grid-column: 1/-1;
+  }
+  .member small {
+    grid-column: 1/3;
+  }
+  .member button:last-child {
+    grid-column: 3;
+  }
+  .member input {
+    padding-inline: 6px;
+  }
+  .member select {
+    padding-inline-start: 6px;
+  }
+  .audit-entry {
+    grid-template-columns: 1fr auto;
+  }
+  .audit-entry span,
+  .audit-entry div {
+    grid-column: 1/-1;
+  }
+}
