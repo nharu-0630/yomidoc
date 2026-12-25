@@ -29,3 +29,13 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+  request-deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor_id == '8305330'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Start the private GitOps workflow
+        env:
+          GH_TOKEN: ${{ secrets.YOMIDOC_GITOPS_DISPATCH_TOKEN }}
+        run: gh workflow run cloudflare-yomidoc.yml --repo nharu-0630/gitops --ref main -f rollback=false
