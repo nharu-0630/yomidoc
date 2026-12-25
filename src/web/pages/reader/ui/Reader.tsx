@@ -111,13 +111,14 @@ function Original({ p, notes }: { p: Passage; notes: Note[] }) {
 
 export function Reader({
   id,
-  target,
+  target: destination,
   user,
 }: {
   id: string;
   target?: string;
   user: User;
 }) {
+  const target = destination === "quiz" ? undefined : destination;
   const [doc, setDoc] = useState<Doc | null>(),
     [passages, setPassages] = useState<Passage[]>([]),
     [notes, setNotes] = useState<Note[]>([]),
@@ -147,12 +148,13 @@ export function Reader({
   }, [id]);
   useEffect(() => {
     if (!doc) return;
+    if (destination === "quiz") open("quiz");
     const start = target || doc.lastPassageId;
     if (start) {
       jump(start);
       activate(start);
     }
-  }, [doc, target]);
+  }, [doc, target, destination]);
   useEffect(() => {
     if (quote || note) return;
     function scroll() {

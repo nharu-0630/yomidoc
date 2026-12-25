@@ -1,3 +1,4 @@
+import { BookOpen } from "lucide-react";
 import { WordStatus } from "../../../entities/word";
 import { Button, TextInput } from "@mantine/core";
 import { useEffect, useState } from "react";
@@ -153,7 +154,7 @@ export function Vocabulary() {
   return (
     <div className="vocabulary">
       <h1>語彙帳</h1>
-      {words && (
+      {!!words?.length && (
         <div className="review-count">
           {queue.length ? (
             <>
@@ -165,15 +166,25 @@ export function Vocabulary() {
                 {reviewing ? "復習を中断" : "復習を始める"}
               </Button>
             </>
-          ) : words.length ? (
-            "今の復習は完了です。"
           ) : (
-            <a href="#home">教材から語句を保存する</a>
+            "今の復習は完了です。"
           )}
         </div>
       )}
       {message && <p role="status">{message}</p>}
-      {reviewing && queue[0] ? (
+      {words?.length === 0 ? (
+        <section className="word-empty">
+          <p role="status">保存した語句はありません。</p>
+          <p>教材の英文で語句を選ぶと、例文と一緒に復習できます。</p>
+          <Button
+            component="a"
+            href="#home"
+            leftSection={<BookOpen size={18} aria-hidden="true" />}
+          >
+            教材から語句を保存する
+          </Button>
+        </section>
+      ) : reviewing && queue[0] ? (
         <Recall key={queue[0].id} word={queue[0]} onGrade={grade} />
       ) : (
         <>
@@ -192,11 +203,7 @@ export function Vocabulary() {
           )}
           <Results
             items={words?.filter((w) => !filter || w.state === filter) ?? words}
-            empty={
-              filter
-                ? "該当する語句はありません。"
-                : "保存した語句はありません。"
-            }
+            empty="該当する語句はありません。"
           >
             {(w) => (
               <section className="word-row" key={w.id}>
@@ -212,7 +219,7 @@ export function Vocabulary() {
                 <div className="word-state">
                   <WordStatus state={w.state} />
                   <Button
-                    variant="subtle"
+                    variant="outline"
                     onClick={() => toggle(w).catch(notify)}
                   >
                     {w.state === "learning" ? "既知にする" : "学習中に戻す"}

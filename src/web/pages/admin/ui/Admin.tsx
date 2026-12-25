@@ -228,8 +228,8 @@ function Member({
       )}
       <Button
         type="button"
-        variant="subtle"
-        color="#823424"
+        variant="outline"
+        color="red.9"
         disabled={busy}
         onClick={() => {
           if (

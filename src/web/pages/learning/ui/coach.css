@@ -1,64 +1,70 @@
-.coach {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-  gap: var(--space-4);
-  margin-block: var(--space-4);
-}
-.coach section {
-  border-top: 1px solid var(--line);
-  padding-block: var(--space-3);
-}
 .coach p,
-.coach .week,
-.suggested span {
-  font-size: 0.875rem;
+.coach .past-week,
+.coach .week {
   color: var(--muted);
+  font-size: 0.875rem;
+  margin: 8px 0;
 }
 .coach .week {
   display: grid;
-  grid-template-columns: 4.5rem 1fr 7.4rem;
-  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
   gap: 8px;
-  min-height: 30px;
-}
-.coach .week span:last-child {
-  text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.suggested {
-  display: grid;
-  gap: 4px;
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--line);
+.coach .week strong {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: #312721;
 }
-.suggested a {
-  font-weight: 650;
-}
-.suggested small {
-  color: #874115;
-}
-
-.coach h2 {
-  font-size: 1.25rem;
-  margin: 0 0 var(--space-3);
+.week .mantine-Progress-root {
+  grid-column: 1/-1;
 }
 .coach h3 {
-  font-size: 1rem;
-  margin: var(--space-4) 0 var(--space-2);
+  margin: 20px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 1.125rem;
 }
-.coach p {
-  margin-block: var(--space-2);
-}
-.coach .mantine-Switch-root {
+.coach .mantine-Switch-body {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  min-height: var(--control-height);
+  min-height: 48px;
+  cursor: pointer;
 }
 .coach .mantine-Switch-label {
-  font-size: 0.875rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #312721;
+  padding: 0;
 }
-@media (max-width: 420px) {
-  .coach .week {
-    grid-template-columns: 3.75rem minmax(0, 1fr) auto;
-  }
+.coach .mantine-Switch-track {
+  cursor: pointer;
+  flex: none;
+}
+.coach .mantine-Switch-track {
+  background-color: #e5ded7;
+  color: #594536;
+}
+.coach .mantine-Switch-body:has(input:checked) .mantine-Switch-track {
+  background-color: var(--accent);
+  color: white;
+}
+.coach .past-week,
+.suggested a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.suggested a {
+  min-height: 52px;
+  font-weight: 600;
+}
+.suggested + .suggested {
+  border-top: 1px solid var(--line);
+}
+.coach .suggested + details {
+  margin-top: 0;
 }

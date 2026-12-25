@@ -43,7 +43,7 @@ function Entry({ term, hidden }: { term: Term; hidden: boolean }) {
       />
       <Button
         size="sm"
-        variant="light"
+        variant="outline"
         loading={status === "saving"}
         disabled={draft.trim() === saved}
         onClick={submit}

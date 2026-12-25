@@ -1,10 +1,14 @@
-import { TextInput } from "@mantine/core";
+import { Button } from "@mantine/core";
+import { Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Results, notify } from "../../../shared/ui";
+import { Results, SearchField, notify } from "../../../shared/ui";
 import { rpc, type Note } from "../../../shared/api";
+import "./notes.css";
+
 export function Notes() {
   const [notes, set] = useState<Note[] | null>(),
-    [q, query] = useState("");
+    [q, query] = useState(""),
+    [deleting, setDeleting] = useState<Note["id"]>();
   useEffect(() => {
     rpc
       .annotations({})
@@ -14,6 +18,17 @@ export function Notes() {
         notify(e);
       });
   }, []);
+  async function remove(id: Note["id"]) {
+    setDeleting(id);
+    try {
+      await rpc.deleteAnnotation({ id });
+      set((items) => items?.filter((item) => item.id !== id));
+    } catch (error) {
+      notify(error);
+    } finally {
+      setDeleting(undefined);
+    }
+  }
   const results =
     notes &&
     notes.filter((n) =>
@@ -25,12 +40,7 @@ export function Notes() {
   return (
     <>
       <h1>ハイライトとメモ</h1>
-      <TextInput
-        label="メモ・引用を検索"
-        type="search"
-        value={q}
-        onChange={(e) => query(e.target.value)}
-      />
+      <SearchField label="メモ・引用を検索" value={q} onChange={query} />
       <Results
         items={results}
         empty={
@@ -40,7 +50,7 @@ export function Notes() {
         }
       >
         {(n) => (
-          <section className="card" key={n.id}>
+          <section className="card note-card" key={n.id}>
             {n.previousText ? (
               <>
                 <a href={"#read/" + n.documentId}>{n.title} の最新版へ</a>
@@ -56,18 +66,16 @@ export function Notes() {
             )}
             <blockquote lang="en">{n.quote}</blockquote>
             {n.note && <p>{n.note}</p>}
-            <button
-              onClick={() =>
-                rpc
-                  .deleteAnnotation({ id: n.id })
-                  .then(() =>
-                    set((items) => items?.filter((x) => x.id !== n.id)),
-                  )
-                  .catch(notify)
-              }
+            <Button
+              variant="subtle"
+              color="red"
+              loading={deleting === n.id}
+              disabled={deleting !== undefined}
+              leftSection={<Trash2 size={16} aria-hidden />}
+              onClick={() => remove(n.id)}
             >
               削除
-            </button>
+            </Button>
           </section>
         )}
       </Results>

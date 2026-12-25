@@ -1,5 +1,4 @@
 import {
-  Search,
   Cloud,
   Database,
   Server,
@@ -27,9 +26,8 @@ function ServiceIcon({ id }: { id: string }) {
     </span>
   );
 }
-import { TextInput } from "@mantine/core";
 import { useEffect, useState } from "react";
-import { Results, notify } from "../../../shared/ui";
+import { Results, SearchField, notify } from "../../../shared/ui";
 import { rpc, type Doc } from "../../../shared/api";
 export function Catalog() {
   const [catalog, set] = useState<Doc[] | null>(),
@@ -97,12 +95,10 @@ export function Catalog() {
       <h1>教材を探す</h1>
       <div className="search-surface">
         <div className="tools">
-          <TextInput
-            leftSection={<Search size={17} />}
+          <SearchField
             label={full ? "全文検索" : "教材名で検索"}
-            type="search"
             value={q}
-            onChange={(e) => query(e.target.value)}
+            onChange={query}
           />
           <label>
             クラウド

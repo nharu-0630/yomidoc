@@ -112,3 +112,66 @@
     font-size: 0.8125rem;
   }
 }
+.today {
+  grid-column: 1/-1;
+}
+.session-rows {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.session-rows a:not(.mantine-Button-root) {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.session-rows a + a {
+  border-left: 1px solid var(--line);
+}
+.session-rows a:hover {
+  background: #fff1e3;
+}
+.session-rows svg {
+  width: 20px;
+  color: var(--accent);
+}
+.session-rows strong,
+.session-rows small {
+  display: block;
+}
+.session-rows strong {
+  font-size: 1rem;
+  color: #312721;
+}
+.learning-block details {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.learning-block summary {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 12px 0 0;
+}
+.learning-block summary:hover {
+  color: var(--accent);
+}
+.learning-week {
+  margin-top: 12px;
+}
+@media (max-width: 820px) {
+  .session-rows {
+    grid-template-columns: 1fr;
+  }
+  .session-rows a:not(.mantine-Button-root) {
+    padding: 12px 4px;
+  }
+  .session-rows a + a {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}

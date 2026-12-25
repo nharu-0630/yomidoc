@@ -1,3 +1,10 @@
+import {
+  BookOpen,
+  BookMarked,
+  ListChecks,
+  ChevronRight,
+  Check,
+} from "lucide-react";
 import { useEffect, useState, type PropsWithChildren } from "react";
 import { Button, Group, Progress, Stack } from "@mantine/core";
 import { rpc } from "../../../shared/api";
@@ -176,49 +183,73 @@ function Adjustments({ initial }: { initial: Proposal[] }) {
 function Today({ session }: { session: Session }) {
   const { target, reviews, week } = session;
   return (
-    <section className="learning-block">
+    <section className="learning-block today">
       <h2>今日のセッション</h2>
       {target ? (
-        <Stack gap="var(--space-2)">
+        <div className="session-rows">
           <a href={read(target.documentId)}>
-            {target.read ? "読了済み" : "読書"}　{target.title}
+            {" "}
+            <BookOpen />
+            <span>
+              読書<strong>{target.title}</strong>
+            </span>
+            {target.read ? <Check aria-label="読了済み" /> : <ChevronRight />}
           </a>
           <a href="#vocabulary">
-            語彙復習　期限到来 {reviews.due} 語 · 今日 {reviews.reviewed} 回
+            <BookMarked />
+            <span>
+              語彙復習
+              <strong>
+                {reviews.due ? "あと" + reviews.due + "語" : "復習待ちなし"}
+              </strong>
+              {!!reviews.reviewed && (
+                <small>今日の復習 {reviews.reviewed} 回</small>
+              )}
+              {reviews.nextDue && !reviews.due && (
+                <small>
+                  次回{" "}
+                  {new Date(reviews.nextDue).toLocaleString("ja-JP", {
+                    timeZone: "Asia/Tokyo",
+                    dateStyle: "short",
+                    timeStyle: "short",
+                  })}
+                </small>
+              )}
+            </span>
+            <ChevronRight />
           </a>
-          {reviews.nextDue && (
-            <small>
-              次の復習期限　
-              {new Date(reviews.nextDue).toLocaleString("ja-JP", {
-                timeZone: "Asia/Tokyo",
-                dateStyle: "short",
-                timeStyle: "short",
-              })}
-            </small>
-          )}
-          <a href={read(target.documentId)}>
-            理解度チェック　回答 {target.checks} 問
+          <a href={read(target.documentId, "quiz")}>
+            <ListChecks />
+            <span>
+              理解度チェック
+              <strong>
+                {target.checks ? target.checks + "問回答済み" : "問題を解く"}
+              </strong>
+            </span>
+            {target.checks ? <Check /> : <ChevronRight />}
           </a>
-          <small>
-            読了と確認問題の回答、期限が来た語があれば1回の復習で達成です。
-          </small>
-        </Stack>
+        </div>
       ) : (
         <p>現在、対象の教材はありません。</p>
       )}
-      <p>直近7日間　{week.filter((d) => d.complete).length} 日達成</p>
-      <div className="learning-week">
-        {week.map((d) => (
-          <div
-            key={d.date}
-            data-done={!!d.complete}
-            aria-label={d.date + (d.complete ? " 達成" : " 未達成")}
-          >
-            {Number(d.date.slice(-2))}日<br />
-            {d.complete ? "達成" : "—"}
-          </div>
-        ))}
-      </div>
+      <details>
+        <summary>
+          直近7日間で {week.filter((d) => d.complete).length} 日達成
+        </summary>
+        <div className="learning-week">
+          {week.map((d) => (
+            <div
+              key={d.date}
+              data-done={!!d.complete}
+              aria-label={d.date + (d.complete ? " 達成" : " 未達成")}
+            >
+              {Number(d.date.slice(-2))}日<br />
+              {d.complete ? "達成" : "—"}
+            </div>
+          ))}
+        </div>
+        <p>読了と確認問題への回答、期限が来た語があれば1回の復習で達成です。</p>
+      </details>
     </section>
   );
 }
@@ -247,33 +278,38 @@ export function Learning({ children }: PropsWithChildren) {
       <h1>学習パス</h1>
       {data ? (
         <div className="learning-grid">
-          <FixedPath plans={data.plans} />
+          <Today session={data.session} />
           <Stack gap="var(--space-3)">
-            <Today session={data.session} />
+            <FixedPath plans={data.plans} />
             <Adjustments initial={data.proposals} />
+          </Stack>
+          <Stack gap="var(--space-3)">
+            {children}
             <section className="learning-block">
               <h2>学習の記録</h2>
               <p>
                 全教材の読了率　{percent(data.dashboard.completionRate)}%（
                 {data.dashboard.completed} / {data.dashboard.total} 件）
               </p>
-              <strong>概念別の習熟度</strong>
-              {!data.dashboard.mastery.length && (
-                <p>確認問題の選択式に答えると正答率が表示されます。</p>
-              )}
-              {data.dashboard.mastery.map((m) => (
-                <p key={m.id + m.documentId}>
-                  {m.name}　{percent(m.score)}%（{m.attempts} 問）
-                  {m.passageId && (
-                    <>
-                      　
-                      <a href={read(m.documentId, m.passageId)}>
-                        間違えた箇所へ
-                      </a>
-                    </>
-                  )}
-                </p>
-              ))}
+              <details open={data.dashboard.mastery.some((m) => !!m.passageId)}>
+                <summary>概念別の習熟度</summary>
+                {!data.dashboard.mastery.length && (
+                  <p>確認問題の選択式に答えると正答率が表示されます。</p>
+                )}
+                {data.dashboard.mastery.map((m) => (
+                  <p key={m.id + m.documentId}>
+                    {m.name}　{percent(m.score)}%（{m.attempts} 問）
+                    {m.passageId && (
+                      <>
+                        　
+                        <a href={read(m.documentId, m.passageId)}>
+                          間違えた箇所へ
+                        </a>
+                      </>
+                    )}
+                  </p>
+                ))}
+              </details>
             </section>
           </Stack>
         </div>
@@ -282,7 +318,6 @@ export function Learning({ children }: PropsWithChildren) {
           {failed ? "学習記録を取得できませんでした。" : "読み込み中…"}
         </p>
       )}
-      {children}
     </>
   );
 }

@@ -1,0 +1,6 @@
+.note-card > a {
+  position: relative;
+}
+.note-card > p {
+  white-space: pre-wrap;
+}

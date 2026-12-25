@@ -94,3 +94,28 @@
     flex: 1 0 100%;
   }
 }
+
+.word-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+.word-empty p {
+  margin: 0;
+}
+.word-empty p + p {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.word-empty a {
+  margin-top: var(--space-2);
+}
+.vocabulary :is(.word-meta, .recall) a:not(.mantine-Button-root) {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+@media (max-width: 460px) {
+  .word-empty a {
+    justify-self: stretch;
+  }
+}

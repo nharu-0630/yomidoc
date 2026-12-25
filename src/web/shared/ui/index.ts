@@ -1,3 +1,4 @@
+export { SearchField } from "./SearchField";
 export { Results } from "./Results";
 export function notify(e: unknown) {
   window.dispatchEvent(
